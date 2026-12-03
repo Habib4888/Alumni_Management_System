@@ -337,6 +337,9 @@ td .who span{font-size:12px;color:var(--ink-3)}
 .toggle.on::after{transform:translateX(18px)}
 .setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px}
 
+.modal.phone-modal{max-width:470px}
+.phone{width:396px;max-width:100%;height:min(740px,68vh);margin:0 auto;border:10px solid #0b0f0d;border-radius:38px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 2px #26332d}
+.phone iframe{width:100%;height:100%;border:0;background:var(--bg);display:block}
 /* ---------- login-screen fade in ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
@@ -365,7 +368,7 @@ td .who span{font-size:12px;color:var(--ink-3)}
   .topbar{padding:12px 16px}
   .kbd{display:none}
   .search{max-width:none}
-  .user-chip span{display:none}
+  .user-chip #topName{display:none}
   .grid-form{grid-template-columns:1fr}
   .page-head h1{font-size:25px}
 }
@@ -510,6 +513,7 @@ const taka = n => '৳' + Number(n || 0).toLocaleString('en-IN');
 const daysFrom = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 const timeAgo = t => { const s = (Date.now() - t) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' h ago'; return Math.floor(s / 86400) + ' d ago'; };
 const firstName = n => n.startsWith('Dr.') ? 'Dr. ' + n.split(' ')[1] : n.split(' ')[0];
+const sidOf = u => u.studentId || String(u.job || '').replace(/^Student ID:\s*/, '');
 const initials = n => String(n).split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
 const AV = ['#1F6B4A', '#8C2F39', '#2F5D8C', '#7D5BA6', '#B7791F', '#2E7D6E', '#A5492F', '#4A6B2F'];
 const avColor = n => AV[[...String(n)].reduce((a, c) => a + c.charCodeAt(0), 0) % AV.length];
@@ -524,6 +528,7 @@ const ICON = {
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
   shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
   bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  phone:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
   out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
@@ -549,6 +554,7 @@ const empty = (ic, title, text) => `<div class="empty"><div class="ico-wrap">${i
 /* =========================================================
    Data layer (persisted in localStorage for this browser)
    ========================================================= */
+const EMBED = /[?&]embed=1/.test(location.search);
 const KEY = 'iiuc_ams_v2', SESS = 'iiuc_ams_session', THEME = 'iiuc_ams_theme';
 let db = null, sessionId = null;
 let S = { view: 'dashboard', dirQ: '', dirDept: '', dirBatch: '', dirMode: 'grid', evFilter: 'upcoming', forumFilter: 'all', userQ: '', userRole: 'all', logQ: '', jobFilter: 'open' };
@@ -570,7 +576,7 @@ function seed() {
     u('u_mahmuda', 'Mahmuda Akter', 'mahmuda.akter@iiuc-alumni.net', 'alumni', { batch: 2020, dept: 'EEE', job: 'RF Engineer, Grameenphone', location: 'Dhaka' }),
     u('u_zahid', 'Zahidul Alam', 'zahidul.alam@iiuc-alumni.net', 'alumni', { batch: 2016, dept: 'Civil', job: 'Project Lead, Concord Group', location: 'Dhaka' }),
     u('u_rifat', 'Rifat Ahmed', 'rifat.ahmed@iiuc-alumni.net', 'alumni', { status: 'pending', batch: 2023, dept: 'EEE', job: '', location: 'Cumilla' }),
-    u('u_mizan', 'Mizanur Chowdhury', 'mizanur.c@iiuc-alumni.net', 'student', { dept: 'CSE', job: 'Student ID: CSE-2024-118', location: 'Chattogram' }),
+    u('u_mizan', 'Mizanur Chowdhury', 'mizanur.c@iiuc-alumni.net', 'student', { dept: 'CSE', studentId: 'CSE-2024-118', job: 'Student ID: CSE-2024-118', location: 'Chattogram' }),
   ];
   const events = [
     { id: 'e1', title: 'Homecoming & Reunion 2026', date: daysFrom(27), venue: 'IIUC Auditorium, Kumira Campus', desc: 'Annual reunion for all batches with dinner, awards and a campus tour.', capacity: 300, rsvps: ['u_habib', 'u_tania', 'u_farhan'], by: 'u_admin' },
@@ -682,8 +688,8 @@ const NAV = [
   { key: 'jobs', label: 'Job Board', ic: 'bag', roles: ['admin', 'alumni', 'student'] },
   { key: 'donations', label: 'Donations', ic: 'heart', roles: ['admin', 'alumni'] },
   { key: 'forum', label: 'Discussion', ic: 'chat', roles: ['admin', 'alumni', 'student'] },
-  { group: 'Account', roles: ['alumni'] },
-  { key: 'profile', label: 'My Profile', ic: 'user', roles: ['alumni'] },
+  { group: 'Account' },
+  { key: 'profile', label: 'My Profile', ic: 'user', roles: ['admin', 'alumni', 'student'] },
   { group: 'Administration', roles: ['admin'] },
   { key: 'approvals', label: 'Approvals', ic: 'shield', roles: ['admin'], badge: () => db.users.filter(u => u.status === 'pending').length },
   { key: 'users', label: 'Manage Users', ic: 'users', roles: ['admin'] },
@@ -925,20 +931,24 @@ VIEWS.forum = {
 };
 
 VIEWS.profile = {
-  title: () => 'My Profile', sub: () => 'Control how your details appear in the alumni directory',
+  title: () => 'My Profile',
+  sub: () => { const r = me().role; return r === 'alumni' ? 'Control how your details appear in the alumni directory' : r === 'student' ? 'Keep your student details up to date' : 'Your account details'; },
   html() {
-    const m = me();
-    const fields = [m.name, m.dept, m.job, m.location, m.bio];
+    const m = me(); const r = m.role;
+    const fields = r === 'student' ? [m.name, m.dept, m.location, m.bio] : [m.name, m.dept, m.job, m.location, m.bio];
     const pct = Math.round(fields.filter(Boolean).length / fields.length * 100);
+    const line = r === 'alumni' ? `Batch of ${m.batch} · ${esc(m.dept)}` : r === 'student' ? `Student · ${esc(m.dept) || '—'}` : esc(m.job) || 'Administrator';
+    const extra = r === 'alumni' ? `<dt>Visibility</dt><dd>${m.visibility === 'public' ? 'Visible to alumni' : 'Private'}</dd>` : r === 'student' ? `<dt>Student ID</dt><dd>${esc(sidOf(m))}</dd>` : '';
     return `<div class="grid-2">
       <div class="card profile-hero">
         ${avatar(m.name, 'lg')}
         <h2>${esc(m.name)}</h2>
-        <p>${m.batch ? 'Batch of ' + m.batch + ' · ' : ''}${esc(m.dept)}</p>
+        <p>${line}</p>
         <div style="margin-top:18px;text-align:left"><div class="row-between" style="font-size:13px"><span class="muted">Profile completeness</span><b>${pct}%</b></div><div class="progress brand" style="margin-top:6px"><span data-w="${pct}%"></span></div></div>
         <dl class="kv">
+          <dt>Role</dt><dd style="text-transform:capitalize">${r}</dd>
           <dt>Email</dt><dd>${esc(m.email)}</dd>
-          <dt>Visibility</dt><dd>${m.visibility === 'public' ? 'Visible to alumni' : 'Private'}</dd>
+          ${extra}
           <dt>Joined</dt><dd>${fmtDate(new Date(m.joined).toISOString().slice(0, 10))}</dd>
         </dl>
       </div>
@@ -946,15 +956,16 @@ VIEWS.profile = {
         <form data-form="profile">
           <div class="grid-form">
             <div class="field full"><label>Full name</label><input class="input" name="name" value="${esc(m.name)}" required></div>
-            <div class="field"><label>Graduation year</label><input class="input" value="${m.batch}" disabled></div>
-            <div class="field"><label>Department</label><input class="input" name="dept" value="${esc(m.dept)}"></div>
-            <div class="field full"><label>Current position</label><input class="input" name="job" value="${esc(m.job)}" placeholder="e.g. Software Engineer, XYZ"></div>
+            ${r === 'alumni' ? `<div class="field"><label>Graduation year</label><input class="input" value="${m.batch}" disabled></div>` : ''}
+            ${r === 'student' ? `<div class="field"><label>Student ID</label><input class="input" value="${esc(sidOf(m))}" disabled></div>` : ''}
+            <div class="field ${r === 'admin' ? '' : ''}"><label>${r === 'admin' ? 'Office / Department' : 'Department'}</label><input class="input" name="dept" value="${esc(m.dept)}"></div>
+            ${r !== 'student' ? `<div class="field full"><label>${r === 'admin' ? 'Designation' : 'Current position'}</label><input class="input" name="job" value="${esc(m.job)}" placeholder="${r === 'admin' ? 'e.g. Registrar' : 'e.g. Software Engineer, XYZ'}"></div>` : ''}
             <div class="field"><label>Location</label><input class="input" name="location" value="${esc(m.location)}"></div>
-            <div class="field"><label>Visibility</label><select class="input" name="visibility"><option value="public" ${m.visibility === 'public' ? 'selected' : ''}>Visible to alumni</option><option value="private" ${m.visibility === 'private' ? 'selected' : ''}>Private</option></select></div>
+            ${r === 'alumni' ? `<div class="field"><label>Visibility</label><select class="input" name="visibility"><option value="public" ${m.visibility === 'public' ? 'selected' : ''}>Visible to alumni</option><option value="private" ${m.visibility === 'private' ? 'selected' : ''}>Private</option></select></div>` : ''}
             <div class="field full"><label>About you</label><textarea class="input" name="bio" placeholder="A short introduction">${esc(m.bio)}</textarea></div>
           </div>
           <div class="err" data-err></div>
-          <div class="row-between" style="margin-top:4px"><span class="muted" style="font-size:12.5px">Changes are visible immediately to the community.</span><button class="btn primary" type="submit">Save changes</button></div>
+          <div class="row-between" style="margin-top:4px"><span class="muted" style="font-size:12.5px">${r === 'alumni' ? 'Changes are visible immediately to the community.' : 'Your changes are saved to your account.'}</span><button class="btn primary" type="submit">Save changes</button></div>
         </form>
       </div></div>`;
   },
@@ -1083,6 +1094,7 @@ function renderUserMenu() {
   $('#userDd').innerHTML = `<div style="padding:10px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:6px"><b>${esc(m.name)}</b><div class="muted" style="font-size:12.5px">${esc(m.email)}</div></div>
     <button class="dd-item" data-act="open-password">${icon('lock')}<span class="t">Change password</span></button>
     <button class="dd-item" data-act="toggle-theme">${icon(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon')}<span class="t">${document.documentElement.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'}</span></button>
+    ${EMBED ? '' : `<button class="dd-item" data-act="mobile-preview">${icon('phone')}<span class="t">Mobile view</span></button>`}
     ${m.role === 'admin' ? `<button class="dd-item" data-act="reset-demo">${icon('x')}<span class="t">Reset demo data</span></button>` : ''}
     <button class="dd-item" data-act="logout">${icon('out')}<span class="t">Sign out</span></button>`;
 }
@@ -1250,6 +1262,11 @@ const ACT = {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'iiuc-members.csv'; a.click();
     toast('CSV downloaded.', 'ok');
   },
+  'mobile-preview': () => {
+    closeDropdowns();
+    const src = location.href.split(/[?#]/)[0] + '?embed=1';
+    openModal(`${head('Mobile view', 'This is how the portal looks on a phone.')}<div class="phone"><iframe src="${src}" title="Mobile preview"></iframe></div>`, 'phone-modal');
+  },
   'reset-demo': () => { closeDropdowns(); askConfirm('Restore all demo data? Any changes you made in this browser will be lost.', () => { localStorage.removeItem(KEY); load(); S = { ...S, view: 'dashboard', dirQ: '', dirDept: '', dirBatch: '', userQ: '', userRole: 'all', logQ: '' }; toast('Demo data restored.', 'ok'); renderView(); }, 'Restore'); },
   'confirm-yes': () => { const fn = pendingConfirm; pendingConfirm = null; closeModal(); if (fn) fn(); },
 };
@@ -1289,7 +1306,7 @@ const FORMS = {
       u.batch = y; u.dept = d.dept;
     } else {
       if (!d.studentId || d.studentId.trim().length < 4) return showAuthErr(f, 'Please enter your student ID.');
-      u.dept = 'Student'; u.job = 'Student ID: ' + d.studentId.trim();
+      u.dept = 'Student'; u.studentId = d.studentId.trim(); u.job = 'Student ID: ' + u.studentId;
     }
     db.users.push(u); note('admin', name + ' registered and is awaiting approval');
     log('Submitted registration (pending approval): ' + name); save();
@@ -1339,7 +1356,9 @@ const FORMS = {
   profile(f, d) {
     const m = me();
     if (!d.name.trim()) return showAuthErr(f, 'Name cannot be empty.');
-    Object.assign(m, { name: d.name.trim(), dept: d.dept.trim(), job: d.job.trim(), location: d.location.trim(), bio: d.bio.trim(), visibility: d.visibility });
+    m.name = d.name.trim(); m.dept = (d.dept || '').trim(); m.location = (d.location || '').trim(); m.bio = (d.bio || '').trim();
+    if (d.job !== undefined) m.job = d.job.trim();
+    if (d.visibility) m.visibility = d.visibility;
     log('Updated profile'); toast('Profile saved.', 'ok'); refresh();
   },
   comment(f, d) {

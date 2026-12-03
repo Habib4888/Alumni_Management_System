@@ -3,8 +3,6 @@
 
 A web-based Alumni Management System for **International Islamic University Chittagong (IIUC)**. It connects alumni, current students and the university administration through a single role-based portal.
 
-https://habib4888.github.io/Alumni_Management_System/
-
 Built as a course project for *System Analysis, Design and Development*.
 
 ---
@@ -17,7 +15,8 @@ Built as a course project for *System Analysis, Design and Development*.
 - Global search (press `/` to focus)
 - Notifications panel
 - Light and dark mode (dark is the default)
-- Responsive layout that works on mobile
+- Responsive layout that works on mobile, with a **Mobile view** preview (user menu → Mobile view) that shows the phone layout inside the page
+- **My Profile** for every role (alumni edit professional details and visibility, students edit their details, admin edits account details)
 
 ### Alumni
 - **Alumni directory:** search and filter by department and batch, card or table view
@@ -41,6 +40,7 @@ Built as a course project for *System Analysis, Design and Development*.
 - View and RSVP to events
 - Browse and apply for jobs
 - Take part in discussions
+- Edit own profile (name, department, location, about)
 
 ---
 
@@ -129,9 +129,9 @@ This is a **front-end prototype** built to demonstrate the user interface and wo
 
 ## Team
 
-- E243014(Fahimul Islam Nahid)
-- E243015(Md. Abdullah Nahin)
-- E243042(Md.Habibul Bari)
+- E243014
+- E243015
+- E243042
 
 **Course:** System Analysis, Design and Development
 **Submitted to:** Abu Raihan Anchari Miskat, Adjunct Faculty, Department of Computer Communication Engineering, IIUC
@@ -141,4 +141,3 @@ This is a **front-end prototype** built to demonstrate the user interface and wo
 ## License
 
 Academic project. All rights reserved by the authors unless otherwise stated.
->>>>>>> 7a31a56 (Updated README)
