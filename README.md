@@ -5,6 +5,8 @@ A web-based Alumni Management System for **International Islamic University Chit
 
 Built as a course project for *System Analysis, Design and Development*.
 
+Live Demo : https://habib4888.github.io/Alumni_Management_System/
+
 ---
 
 ## Features
