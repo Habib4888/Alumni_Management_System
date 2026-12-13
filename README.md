@@ -1,11 +1,10 @@
-
 # IIUC Alumni Portal
 
 A web-based Alumni Management System for **International Islamic University Chittagong (IIUC)**. It connects alumni, current students and the university administration through a single role-based portal.
 
 Built as a course project for *System Analysis, Design and Development*.
 
-Live Demo : https://habib4888.github.io/Alumni_Management_System/
+**Live Demo:** (https://habib4888.github.io/Alumni_Management_System/)
 
 ---
 
@@ -50,11 +49,11 @@ Live Demo : https://habib4888.github.io/Alumni_Management_System/
 
 Click one of the demo buttons on the login screen, or sign in manually.
 
-| Role   | Email                             | Password   |
-|--------|-----------------------------------|------------|
-| Admin  | salma.chowdhury@iiuc.ac.bd        | `password` |
-| Alumni | habibul.bari@iiuc-alumni.net      | `password` |
-| Student| mizanur.c@iiuc-alumni.net         | `password` |
+| Role    | Email                          | Password   |
+|---------|--------------------------------|------------|
+| Admin   | salma.chowdhury@iiuc.ac.bd     | `password` |
+| Alumni  | habibul.bari@iiuc-alumni.net   | `password` |
+| Student | mizanur.c@iiuc-alumni.net      | `password` |
 
 A pending registration is available to test the approval flow. Sign in as Admin and open **Approvals**.
 
@@ -68,6 +67,8 @@ No installation or server is needed.
 2. Double-click it, or open it in any modern browser (Chrome, Edge, Firefox).
 3. Sign in with a demo account.
 
+Or use the live version: [https://habib4888.github.io/Alumni_Management_System/](https://habib4888.github.io/Alumni_Management_System/)
+
 > An internet connection is needed only to load the Google Fonts. Without it, the app still works with fallback fonts.
 
 To restore the original demo data, sign in as Admin, open the user menu, and choose **Reset demo data**.
@@ -80,6 +81,7 @@ To restore the original demo data, sign in as Admin, open the user menu, and cho
 - **Vanilla JavaScript** (no framework or build step)
 - **localStorage** for data persistence in the browser
 - **Google Fonts:** Fraunces and IBM Plex Sans
+- **GitHub Pages** for hosting the live demo
 
 The whole application is a single self-contained file.
 
@@ -131,6 +133,7 @@ This is a **front-end prototype** built to demonstrate the user interface and wo
 
 ## Team
 
+<<<<<<< HEAD
 - E243014
 - E243015
 - E243042
@@ -140,6 +143,14 @@ Member	Role	Report work	Website work
 E243014	Analysis and Planning	Feasibility study (Lab Report 02) and requirement analysis (Lab Report 01). Report sections 1 to 3: Introduction, Objective and Requirement Specification.	Registration and login with admin approval, role-based access, profile management, alumni directory with search and filters.
 E243015	Design and Testing	System design (Lab Report 03): DFDs, ERD, data dictionary, decision tree and decision table. Structural testing (Lab Report 04). Report section 4 (System Design).	Events with RSVP, job board with applications, notifications. Testing of the portal modules.
 E243042	Development and Documentation	Screenshots and results for all roles, limitations and conclusion, and compiling and formatting the final report (sections 5, 6 and 7). Project links, GitHub repository and live demo setup.	Interface design and responsive layout, light and dark themes, mobile view, dashboards, donations with receipts, discussion forum, admin panel with approvals, reports, CSV export and activity logs, GitHub Pages hosting.
+=======
+| Member  | Role                          | Report work | Website work |
+|---------|-------------------------------|-------------|--------------|
+| E243014 | Analysis and Planning         | Feasibility study (Lab Report 02) and requirement analysis (Lab Report 01). Report sections 1 to 3: Introduction, Objective and Requirement Specification. | Registration and login with admin approval, role-based access, profile management, alumni directory with search and filters. |
+| E243015 | Design and Testing            | System design (Lab Report 03): DFDs, ERD, data dictionary, decision tree and decision table. Structural testing (Lab Report 04). Report section 4 (System Design). | Events with RSVP, job board with applications, notifications. Testing of the portal modules. |
+| E243042 | Development and Documentation | Screenshots and results for all roles, limitations and conclusion, and compiling and formatting the final report (sections 5, 6 and 7). Project links, GitHub repository and live demo setup. | Interface design and responsive layout, light and dark themes, mobile view, dashboards, donations with receipts, discussion forum, admin panel with approvals, reports, CSV export and activity logs, GitHub Pages hosting. |
+
+>>>>>>> 23338e0 (Update README)
 **Course:** System Analysis, Design and Development
 **Submitted to:** Abu Raihan Anchari Miskat, Adjunct Faculty, Department of Computer Communication Engineering, IIUC
 
