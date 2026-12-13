@@ -134,7 +134,12 @@ This is a **front-end prototype** built to demonstrate the user interface and wo
 - E243014
 - E243015
 - E243042
-
+- 
+Team
+Member	Role	Report work	Website work
+E243014	Analysis and Planning	Feasibility study (Lab Report 02) and requirement analysis (Lab Report 01). Report sections 1 to 3: Introduction, Objective and Requirement Specification.	Registration and login with admin approval, role-based access, profile management, alumni directory with search and filters.
+E243015	Design and Testing	System design (Lab Report 03): DFDs, ERD, data dictionary, decision tree and decision table. Structural testing (Lab Report 04). Report section 4 (System Design).	Events with RSVP, job board with applications, notifications. Testing of the portal modules.
+E243042	Development and Documentation	Screenshots and results for all roles, limitations and conclusion, and compiling and formatting the final report (sections 5, 6 and 7). Project links, GitHub repository and live demo setup.	Interface design and responsive layout, light and dark themes, mobile view, dashboards, donations with receipts, discussion forum, admin panel with approvals, reports, CSV export and activity logs, GitHub Pages hosting.
 **Course:** System Analysis, Design and Development
 **Submitted to:** Abu Raihan Anchari Miskat, Adjunct Faculty, Department of Computer Communication Engineering, IIUC
 
